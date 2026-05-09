@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Dia das Mães</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:auto;
+      background:linear-gradient(180deg,#140000,#3d0a0a,#ff1e1e);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    /* PARTICULAS */
+
+    .particula{
+      position:absolute;
+      width:4px;
+      height:4px;
+      background:white;
+      border-radius:50%;
+      opacity:0.4;
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes pulse{
+
+      0%{
+        transform:scale(1);
+      }
+
+      50%{
+        transform:scale(2);
+      }
+
+      100%{
+        transform:scale(1);
+      }
+
+    }
+
+    /* CAIXA */
+
+    .container{
+      text-align:center;
+      z-index:10;
+    }
+
+    .caixa{
+      position:relative;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .caixa:hover{
+      transform:scale(1.05);
+    }
+
+    .tampa{
+      width:280px;
+      height:60px;
+      background:#ff4d4d;
+      border-radius:20px 20px 0 0;
+      animation:flutuar 2s infinite;
+      box-shadow:0 0 20px rgba(255,0,0,0.5);
+    }
+
+    @keyframes flutuar{
+
+      0%{
+        transform:translateY(0);
+      }
+
+      50%{
+        transform:translateY(-10px);
+      }
+
+      100%{
+        transform:translateY(0);
+      }
+
+    }
+
+    .corpo{
+      width:280px;
+      height:220px;
+      background:#ff1e1e;
+      border-radius:0 0 20px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      box-shadow:0 0 60px rgba(255,0,0,0.7);
+    }
+
+    .emoji{
+      font-size:70px;
+    }
+
+    .fita{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:0;
+      width:30px;
+      height:280px;
+      background:#ffb3b3;
+    }
+
+    h1{
+      color:white;
+      margin-top:40px;
+      font-size:40px;
+    }
+
+    p{
+      color:#ffe4e4;
+      margin-top:10px;
+      font-size:18px;
+    }
+
+    /* SURPRESA */
+
+    .surpresa{
+      position:absolute;
+      inset:0;
+      display:none;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      text-align:center;
+      padding:20px;
+      animation:aparecer 1s;
+      overflow-y:auto;
+    }
+
+    @keyframes aparecer{
+
+      from{
+        opacity:0;
+        transform:scale(0.7);
+      }
+
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+
+    }
+
+    .titulo-final{
+      font-size:70px;
+      color:white;
+      text-shadow:0 0 20px rgba(255,255,255,0.5);
+    }
+
+    .texto{
+      color:white;
+      max-width:900px;
+      margin-top:30px;
+      font-size:24px;
+      line-height:45px;
+      white-space:pre-line;
+    }
+
+    .fotos{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top:50px;
+    }
+
+    .fotos img{
+      width:220px;
+      height:300px;
+      object-fit:cover;
+      border-radius:25px;
+      transition:0.4s;
+      box-shadow:0 0 25px rgba(0,0,0,0.4);
+      border:3px solid rgba(255,255,255,0.2);
+    }
+
+    .fotos img:hover{
+      transform:scale(1.08);
+    }
+
+    .botao{
+      margin-top:50px;
+      margin-bottom:40px;
+      padding:18px 40px;
+      border:none;
+      border-radius:50px;
+      font-size:22px;
+      font-weight:bold;
+      background:white;
+      color:#ff1e1e;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(255,255,255,0.3);
+    }
+
+    .botao:hover{
+      transform:scale(1.1);
+    }
+
+    /* CARTA */
+
+    .carta{
+      position:absolute;
+      inset:0;
+      display:none;
+      justify-content:flex-start;
+      align-items:center;
+      flex-direction:column;
+      text-align:center;
+      padding:40px;
+      background:rgba(0,0,0,0.5);
+      animation:aparecer 1s;
+
+      overflow-y:auto;
+      overflow-x:hidden;
+    }
+
+    /* SCROLL */
+
+    .carta::-webkit-scrollbar{
+      width:10px;
+    }
+
+    .carta::-webkit-scrollbar-track{
+      background:rgba(255,255,255,0.1);
+    }
+
+    .carta::-webkit-scrollbar-thumb{
+      background:#ff4d4d;
+      border-radius:20px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- PARTICULAS -->
+
+  <script>
+
+    for(let i = 0; i < 50; i++){
+
+      const estrela = document.createElement("div");
+
+      estrela.classList.add("particula");
+
+      estrela.style.top = Math.random() * 100 + "%";
+      estrela.style.left = Math.random() * 100 + "%";
+
+      document.body.appendChild(estrela);
+
+    }
+
+  </script>
+
+  <!-- CAIXA -->
+
+  <div class="container" id="caixaPresente">
+
+    <div class="caixa" onclick="abrirPresente()">
+
+      <div class="tampa"></div>
+
+      <div class="corpo">
+        <div class="emoji">🎁</div>
+      </div>
+
+      <div class="fita"></div>
+
+    </div>
+
+    <h1>Um presente especial ❤️</h1>
+
+    <p>Clique na caixa</p>
+
+  </div>
+
+  <!-- SURPRESA -->
+
+  <div class="surpresa" id="surpresa">
+
+    <h1 class="titulo-final">
+      Feliz Dia das Mães 🌹
+    </h1>
+
+    <p class="texto">
+      Obrigado por todo carinho, amor e cuidado.
+      Você é uma pessoa incrível e muito especial para nossa família ❤️
+    </p>
+
+    <div class="fotos">
+
+      <img src="https://scontent.faru4-1.fna.fbcdn.net/v/t1.15752-9/567103488_1162125102134557_6739830228250518167_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=106&ccb=1-7&_nc_sid=9f807c&_nc_ohc=-gUg_QKlwnIQ7kNvwG7W2BI&_nc_oc=Adocv_okL9LxKgsvDa41B1X1mVGzs90WBj7RpuPjfc-SoYcq_3zxd-O518H2C8PakDY&_nc_zt=23&_nc_ht=scontent.faru4-1.fna&_nc_ss=7b6a8&oh=03_Q7cD5QFWta2CV7Pf5-gD_v3ijV0Dw8-9VvjgpFw74nKSJ50IZw&oe=6A26D807">
+
+      <img src="https://scontent.xx.fbcdn.net/v/t1.15752-9/686974496_2040588596884978_7594380022721099928_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=100&ccb=1-7&_nc_sid=9f807c&_nc_ohc=BW1jjTkfzFsQ7kNvwHRe8Rv&_nc_oc=Adpl3dFEidekJZM0Zdd0GBLf-uAyUGXLlzdxJXWK0WjO1v-zwtdAlGtX06XZuLPV5OGZYvHIYa7Thb6JG3xmm8FD&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&oh=03_Q7cD5QECvCxY-n4i-iBVAFtN7jntmO8lIYDCZwIro9qZ6UDi2A&oe=6A26F1D8">
+
+      <img src="https://scontent.faru4-1.fna.fbcdn.net/v/t1.15752-9/575248558_816771377727038_876239198253564503_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=106&ccb=1-7&_nc_sid=9f807c&_nc_ohc=XfB_tpX5iSMQ7kNvwHYQuSV&_nc_oc=AdpIYmHqIx61RfaNVOuz1HpU92WfYimNkwh-g7MXy1FBzmTY68qCqVie8IdwYDgY0XE&_nc_zt=23&_nc_ht=scontent.faru4-1.fna&_nc_ss=7b6a8&oh=03_Q7cD5QH_sf8YRUeh77J454QWuDVqEoHIQCdk7ObSeZEpDrEhVA&oe=6A26EEF2">
+
+    </div>
+
+    <button class="botao" onclick="abrirCarta()">
+      ❤️ Clique Aqui ❤️
+    </button>
+
+  </div>
+
+  <!-- CARTA -->
+
+  <div class="carta" id="carta">
+
+    <h1 class="titulo-final">
+      Uma Carta Especial 💌
+    </h1>
+
+    <p class="texto">
+
+Oiiii, amore ❤️
+
+Hoje é considerado o dia em que comemoramos o Dia das Mães,
+mas a verdade é que todo dia é dia das mães.
+
+Porque ser mãe não é algo que acontece só em uma data,
+é algo que você vive todos os dias,
+em cada cuidado, preocupação, conselho,
+carinho e até nas pequenas coisas
+que muitas vezes ninguém percebe.
+
+Você cuida da Samira e do Marcos
+com tanto amor, tanta dedicação e paciência,
+que dá pra ver o tamanho do seu coração.
+
+E não é só deles…
+você acolhe todo mundo que entra na sua casa,
+faz qualquer pessoa se sentir confortável,
+querida e bem-vinda.
+
+E isso fala muito sobre a mulher incrível que você é ❤️
+
+Qualquer pessoa que te conhece
+consegue perceber sua educação,
+sua força e o carinho que você transmite.
+
+Você tem um jeito especial de cuidar das pessoas,
+de fazer elas se sentirem importantes,
+e isso é uma das coisas mais bonitas em você.
+
+E além de ser essa mãe maravilhosa,
+você também foi filha de uma mulher
+que te amou muito e ajudou
+a construir a pessoa que você é hoje.
+
+Mesmo ela não estando aqui fisicamente,
+o amor dela continua vivo em você,
+nas lembranças, nos ensinamentos,
+no jeito que você cuida dos outros
+e no coração de quem ama ela.
+
+A gente não precisa deixar as memórias dela
+irem embora junto com a presença física,
+porque enquanto ela for lembrada com amor,
+ela continua viva dentro de você ❤️
+
+Tenho certeza de que,
+de onde ela estiver,
+ela sente um orgulho enorme
+da mulher que você se tornou.
+
+Uma mulher forte,
+batalhadora,
+carinhosa
+e cheia de amor pra dar.
+
+E eu tenho certeza também
+que ela continua te amando
+e cuidando de você de alguma forma ❤️
+
+Você merece todo carinho do mundo
+hoje e sempre,
+por tudo que faz
+e pela pessoa maravilhosa que é.
+
+Feliz Dia das Mães 🌹
+
+EU TE AMO MUITO ❤️
+
+    </p>
+
+  </div>
+
+  <script>
+
+    function abrirPresente(){
+
+      document.getElementById("caixaPresente").style.display = "none";
+
+      document.getElementById("surpresa").style.display = "flex";
+
+    }
+
+    function abrirCarta(){
+
+      document.getElementById("surpresa").style.display = "none";
+
+      document.getElementById("carta").style.display = "flex";
+
+    }
+
+  </script>
+
+</body>
+</html>
